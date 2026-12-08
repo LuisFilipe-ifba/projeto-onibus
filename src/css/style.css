@@ -1,167 +1,269 @@
-body{
-    background-color: #F8FAFC;
-    color: #1F2937;
-    margin: 0;
-    font-family: Arial, sans-serif;
+
+/* ---------- Variáveis de cor ---------- */
+:root {
+  --turquesa: #0F766E;
+  --turquesa-claro: #CCFBF1;
+  --azul-escuro: #1E3A5F;
+  --fundo: #F8FAFC;
+  --texto: #1F2937;
+  --branco: #FFFFFF;
+  --borda: 1px solid black;
 }
 
-@media (max-width: 600px) {
-    nav#menu ul {
-        flex-direction: column;
-    }
-    body {
-        font-size: 12px;
-    }
+/* ---------- Base (celular) ---------- */
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
 }
 
-@media (min-width: 601px) and (max-width: 1024px) {
-    body {
-        font-size: 16px;
-    }
+/* Tablet */
+@media (min-width: 601px) {
+  body {
+    font-size: 16px;
+  }
 }
 
-@media (min-width: 1025px){
-    body {
-        font-size: 20px;
-    }
+/* Desktop */
+@media (min-width: 1025px) {
+  body {
+    font-size: 20px;
+  }
+}
+
+/* ---------- Layout geral ---------- */
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Coluna com header + main + footer */
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* main cresce e empurra o footer para a base da tela */
+main {
+  flex: 1;
+  padding: 10px 20px;
+  background-color: var(--fundo);
+  color: var(--texto);
+  outline: var(--borda);
+  border: var(--borda);
+}
+
+/* ---------- Header ---------- */
+header {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 24px 20px;
+  margin: 0;
+  text-align: center;
+  border: var(--borda);
+  outline: var(--borda);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 10px 20px;
+  border: var(--borda);
+  outline: var(--borda);
+}
+
+/* ---------- Botão hambúrguer ---------- */
+.menu-toggle {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1100;
+  background-color: var(--turquesa);
+  color: var(--texto);
+  border: var(--borda);
+  font-size: 24px;
+  line-height: 1;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* ---------- Sidebar (escondida no celular) ---------- */
+nav#menu.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 240px;
+  padding-top: 64px; /* espaço para o botão ☰ */
+  background-color: var(--turquesa);
+  color: var(--texto);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  z-index: 1050;
+  overflow-y: auto;
+}
+
+nav#menu.sidebar.aberta {
+  transform: translateX(0);
+}
+
+nav#menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 nav#menu a {
-    display: block;
-    color: #FFFFFF;
-    text-decoration: none;
-    padding: 0px 10px;
-    border: 8px;
+  display: block;
+  color: var(--texto);
+  text-decoration: none;
+  padding: 12px 20px;
 }
 
-nav#menu{
-    background-color: #1E3A5F;
-    padding:  10px;
-    outline: 1px solid black;
-    border: 1px solid black;
-
+nav#menu a:hover {
+  background-color: var(--turquesa-claro);
+  transition: background-color 0.2s ease;
 }
 
-header{
-    background-color: #FBBF24;
-    padding: 24px 20px;
-    border: 1px solid black;
-    margin: 0px ;
-    text-align: center;
-    outline: 1px solid black;
-    
+/* página atual (NavLink adiciona a classe "active") */
+nav#menu a.active {
+  background-color: var(--turquesa-claro);
+  font-weight: bold;
 }
 
-main{
-    padding: 10px 20px;
-    background-color: #F8FAFC;
-    outline: 1px solid black;
-    border: 1px solid black;
+/* Fundo escuro atrás da sidebar aberta (celular) */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
 }
 
-nav#menu ul{
-    border: 1px solid black;
-    list-style-type: none;
-    margin: 5px;
-    padding: 5px;
+/* ---------- Tablet e desktop: sidebar sempre visível ---------- */
+@media (min-width: 768px) {
+  .app {
     display: flex;
-    justify-content: center;
-    align-items: center;
-}
+  }
 
-.row{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
+  nav#menu.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    flex-shrink: 0;
+    padding-top: 20px;
+    transform: none;
+    transition: none;
+  }
 
-.col-12, .col-md-4, .col-lg-2{
+  .conteudo {
     flex: 1;
-    padding: 10px;
-    border: 1px solid black;
-    background-color: #1E3A5F;
+    min-width: 0; /* evita estourar a largura com tabelas largas */
+  }
+
+  .menu-toggle,
+  .sidebar-backdrop {
+    display: none;
+  }
 }
 
-nav#menu ul li{
-    border: 2px solid black;
-    margin: 10px;
-    background-color: #1E3A5F;
-}
-nav#menu ul li:hover{
-    background-color: #2563EB;
-    transition: background-color 0.2s ease;
-}
-
-section{
-    background-color: #F8FAFC;
-    padding: 10px 20px;
-    outline: 1px solid black;
-    border: 1px solid black;
-    margin: 10px;
+/* ---------- Seções ---------- */
+section {
+  background-color: var(--fundo);
+  color: var(--texto);
+  padding: 10px 20px;
+  margin: 10px;
+  border: var(--borda);
+  outline: var(--borda);
 }
 
-button#confirmar{
-    background-color: #2563EB;
-    color: #FFFFFF;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
+/* ---------- Botão confirmar (Home) ---------- */
+button#confirmar {
+  background-color: var(--turquesa-claro);
+  color: var(--texto);
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
 }
 
-footer{
-    background-color: #FBBF24;
-    padding: 10px 20px;
-    outline: 1px solid black;
-    border: 1px solid black;
+/* ---------- Login ---------- */
+section#login {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 10px 20px;
+  margin: 10px;
+  border: var(--borda);
+  outline: var(--borda);
 }
 
-section#login{
-    background-color: #FBBF24;
-    padding: 10px 20px;
-    outline: 1px solid black;
-    border: 1px solid black;
-    margin: 10px;
+div#formulario {
+  background-color: var(--fundo);
+  color: var(--texto);
+  padding: 10px 20px;
+  margin: 10px;
+  border: var(--borda);
+  outline: var(--borda);
 }
 
-div#formulario{
-    background-color: #F8FAFC;
-    padding: 10px 20px;
-    outline: 1px solid black;
-    border: 1px solid black;
-    margin: 10px;
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-form{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+form input[type="submit"] {
+  background-color: var(--turquesa-claro);
+  color: var(--texto);
+  padding: 10px 20px;
+  border: var(--borda);
+  outline: var(--borda);
+  cursor: pointer;
 }
 
-form input[type="submit"]{
-    background-color: #2563EB;
-    color: white;
-    outline: 1px solid black;
-    border: 1px solid black;
-    padding: 10px 20px;
-    cursor: pointer;
-}
-form input[type="reset"]{
-    background-color: #FBBF24;
-    outline: 1px solid black;
-    border: 1px solid black;
-    color: black;
-    padding: 10px 20px;
-    cursor: pointer;
+form input[type="reset"] {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 10px 20px;
+  border: var(--borda);
+  outline: var(--borda);
+  cursor: pointer;
 }
 
-th,  td{
-    border: 1px solid black;
-    padding: 8px;
-    text-align: left;
+/* ---------- Tabela de usuários ---------- */
+/* Use <div className="table-responsive" id="azul"> em volta da tabela
+   para ter rolagem horizontal no celular. */
+table {
+  border-collapse: collapse;
 }
 
-th{
-    background-color: #1E3A5F;
-    color: white;
+th,
+td {
+  border: var(--borda);
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--turquesa);
+  color: var(--texto);
+}
+
+/* ---------- Acessibilidade ---------- */
+.menu-toggle:focus-visible,
+nav#menu a:focus-visible,
+button:focus-visible,
+form input:focus-visible {
+  outline: 3px solid var(--turquesa-claro);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav#menu.sidebar {
+    transition: none;
+  }
 }

@@ -4,7 +4,6 @@ function Header() {
   return (
     <header>
       <h1>Onibus</h1>
-      <Navbar />
     </header>
   );
 }

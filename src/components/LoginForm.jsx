@@ -1,18 +1,18 @@
 import { useState } from 'react';
 
 function LoginForm() {
-  const [usuario, setUsuario] = useState('');
+  const [nome, setNome] = useState('');
   const [senha, setSenha] = useState('');
   const [email, setEmail] = useState('');
 
   function handleSubmit(e) {
     e.preventDefault(); // evita recarregar a página
-    console.log({ usuario, senha, email });
+    console.log({ nome, senha, email });
     // aqui depois você chama sua API (fetch/axios)
   }
 
   function handleReset() {
-    setUsuario('');
+    setNome('');
     setSenha('');
     setEmail('');
   }
@@ -24,17 +24,17 @@ function LoginForm() {
         <form onSubmit={handleSubmit} onReset={handleReset}>
           <h3>Digite suas credenciais</h3>
 
-          <label htmlFor="usuario" className="form-label">Usuário:</label>
+          <label htmlFor="nome" className="form-label">Usuário:</label>
           <input
             type="text"
-            id="usuario"
+            id="nome"
             className="form-control"
-            name="usuario"
-            placeholder="Digite seu usuário"
-            pattern="[A-Za-z0-9]{3,15}"
-            title="Digite seu usuário (apenas letras e números, de 3 a 15 caracteres)."
-            value={usuario}
-            onChange={(e) => setUsuario(e.target.value)}
+            name="nome"
+            placeholder="Digite seu nome"
+            pattern="[A-Za-z]{3,15}"
+            title="Digite seu nome (apenas letras, de 3 a 15 caracteres)."
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
             required
           />
 
