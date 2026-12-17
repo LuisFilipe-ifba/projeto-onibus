@@ -14,6 +14,8 @@ function UserTable() {
   const [usuarios, setUsuarios] = useState([]);
   const [pagina, setPagina] = useState(0);
   const [totalPaginas, setTotalPaginas] = useState(0);
+  const [termoBusca, setTermoBusca] = useState('');
+  const [nomeAplicado, setNomeAplicado] = useState('');
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState('');
   const [editando, setEditando] = useState(null);
@@ -32,8 +34,12 @@ function UserTable() {
 
     try {
       const token = obterToken();
+      const nome = nomeAplicado.trim();
+      const url = nome
+        ? `${API_URL}/usuarios?nome=${encodeURIComponent(nome)}&page=${paginaAtual}&size=5`
+        : `${API_URL}/usuarios?page=${paginaAtual}&size=5&sort=nome`;
       const resposta = await fetch(
-        `${API_URL}/usuarios?page=${paginaAtual}&size=5&sort=nome`,
+        url,
         { headers: token ? { Authorization: `Bearer ${token}` } : {} }
       );
       const texto = await resposta.text();
@@ -67,7 +73,19 @@ function UserTable() {
   useEffect(() => {
     carregarUsuarios(pagina);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pagina]);
+  }, [pagina, nomeAplicado]);
+
+  function buscarUsuarios(event) {
+    event.preventDefault();
+    setPagina(0);
+    setNomeAplicado(termoBusca.trim());
+  }
+
+  function limparBusca() {
+    setTermoBusca('');
+    setPagina(0);
+    setNomeAplicado('');
+  }
 
   function iniciarEdicao(usuario) {
     setEditando(usuario.id);
@@ -135,6 +153,20 @@ function UserTable() {
   return (
     <section>
       <h2>Usuários</h2>
+      <form onSubmit={buscarUsuarios} className="d-flex gap-2 align-items-center mb-3">
+        <input
+          type="search"
+          className="form-control"
+          placeholder="Buscar usuário por nome"
+          value={termoBusca}
+          onChange={(event) => setTermoBusca(event.target.value)}
+          aria-label="Buscar usuário por nome"
+        />
+        <button type="submit" className="btn btn-primary">Pesquisar</button>
+        {nomeAplicado && (
+          <button type="button" className="btn btn-secondary" onClick={limparBusca}>Limpar</button>
+        )}
+      </form>
       {erro && <p className="text-danger">{erro}</p>}
       {carregando ? (
         <p>Carregando...</p>
