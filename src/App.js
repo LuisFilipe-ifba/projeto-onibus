@@ -13,7 +13,8 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Usuarios from './pages/Usuarios';
-import Cadastro from './pages/Cadastro'; 
+import Cadastro from './pages/Cadastro';
+import Perfil from './pages/Perfil';
 
 
 
@@ -49,6 +50,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login onLogin={handleLogin} />} />
             <Route path="/cadastro" element={<Cadastro />} />
+            <Route
+              path="/perfil"
+              element={usuarioLogado ? <Perfil /> : <Navigate to="/login" replace />}
+            />
             <Route
               path="/usuarios"
               element={usuarioEhAdmin ? <Usuarios /> : <Navigate to="/" replace />}

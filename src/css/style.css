@@ -93,6 +93,14 @@ header {
   opacity: 0.85;
 }
 
+.perfil-dados {
+  max-width: 600px;
+  background: var(--branco);
+  color: var(--texto);
+  border: var(--borda);
+  padding: 16px;
+}
+
 @media (max-width: 600px) {
   header {
     padding-top: 18px;
