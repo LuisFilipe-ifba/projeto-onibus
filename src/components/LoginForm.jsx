@@ -1,14 +1,53 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
-function LoginForm() {
-  const [usuario, setUsuario] = useState('');
+function LoginForm({ onLogin }) {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [erro, setErro] = useState('');
+  const [carregando, setCarregando] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    console.log({ usuario, senha });
-    // depois: chamar a API de login (fetch/axios)
+    setErro('');
+    setCarregando(true);
+
+    try {
+      const resposta = await fetch('https://onibus-backend.onrender.com/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, senha }),
+      });
+
+      const conteudo = await resposta.text();
+      let dados = {};
+      try {
+        dados = conteudo ? JSON.parse(conteudo) : {};
+      } catch {
+        dados = { mensagem: conteudo };
+      }
+
+      if (!resposta.ok) {
+        throw new Error(dados.message || dados.mensagem || dados.error || 'Usuário ou senha inválidos.');
+      }
+
+      const usuarioResposta = dados.usuario || dados.user || dados.data?.usuario || dados.data?.user || dados;
+      const usuario = {
+        ...usuarioResposta,
+        nome: usuarioResposta.nome || usuarioResposta.name || dados.nome || dados.name || email,
+        email: usuarioResposta.email || dados.email || email,
+        tipo: usuarioResposta.tipo || usuarioResposta.tipoUsuario || usuarioResposta.role || dados.tipo || dados.tipoUsuario || dados.role || 'ALUNO',
+      };
+      const token = dados.token || dados.accessToken || dados.access_token || dados.data?.token;
+      localStorage.setItem('unibus_auth', JSON.stringify({ token, usuario }));
+      onLogin(usuario);
+      navigate('/');
+    } catch (error) {
+      setErro(error.message || 'Não foi possível conectar ao servidor.');
+    } finally {
+      setCarregando(false);
+    }
   }
 
   return (
@@ -18,14 +57,14 @@ function LoginForm() {
         <form onSubmit={handleSubmit}>
           <h3>Digite suas credenciais</h3>
 
-          <label htmlFor="usuario" className="form-label">Usuário:</label>
+          <label htmlFor="email" className="form-label">Email:</label>
           <input
-            type="text"
-            id="usuario"
+            type="email"
+            id="email"
             className="form-control"
-            placeholder="Digite seu usuário"
-            value={usuario}
-            onChange={(e) => setUsuario(e.target.value)}
+            placeholder="Digite seu email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
 
@@ -40,7 +79,9 @@ function LoginForm() {
             required
           />
 
-          <input type="submit" value="Entrar" className="btn btn-primary" />
+          {erro && <p className="text-danger">{erro}</p>}
+
+          <input type="submit" value={carregando ? 'Entrando...' : 'Entrar'} className="btn btn-primary" disabled={carregando} />
 
           <p>
             Ainda não tem conta? <Link to="/cadastro">Cadastre-se</Link>

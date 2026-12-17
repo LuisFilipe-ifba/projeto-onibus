@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function CadastroForm() {
+  const navigate = useNavigate();
   const [usuario, setUsuario] = useState('');
   const [email, setEmail] = useState('');
   const [cpf, setCpf] = useState('');
@@ -9,8 +10,10 @@ function CadastroForm() {
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [erro, setErro] = useState('');
+  const [sucesso, setSucesso] = useState('');
+  const [carregando, setCarregando] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (senha !== confirmarSenha) {
@@ -19,8 +22,42 @@ function CadastroForm() {
     }
 
     setErro('');
-    console.log({ usuario, email, cpf, telefone, senha });
-    // depois: chamar a API de cadastro (fetch/axios)
+    setSucesso('');
+    setCarregando(true);
+
+    try {
+      const resposta = await fetch('https://onibus-backend.onrender.com/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: usuario,
+          email,
+          senha,
+          cpf,
+          telefone,
+          tipoUsuario: 'ALUNO',
+        }),
+      });
+
+      const conteudo = await resposta.text();
+      let dados = {};
+      try {
+        dados = conteudo ? JSON.parse(conteudo) : {};
+      } catch {
+        dados = { mensagem: conteudo };
+      }
+
+      if (!resposta.ok) {
+        throw new Error(dados.message || dados.mensagem || dados.error || 'Não foi possível concluir o cadastro.');
+      }
+
+      setSucesso('Cadastro realizado com sucesso.');
+      setTimeout(() => navigate('/login'), 800);
+    } catch (error) {
+      setErro(error.message || 'Não foi possível conectar ao servidor.');
+    } finally {
+      setCarregando(false);
+    }
   }
 
   function handleReset() {
@@ -40,14 +77,12 @@ function CadastroForm() {
         <form onSubmit={handleSubmit} onReset={handleReset}>
           <h3>Crie sua conta</h3>
 
-          <label htmlFor="usuario" className="form-label">Usuário:</label>
+          <label htmlFor="usuario" className="form-label">Nome:</label>
           <input
             type="text"
             id="usuario"
             className="form-control"
-            placeholder="Escolha um usuário"
-            pattern="[A-Za-z0-9]{3,15}"
-            title="Apenas letras e números, de 3 a 15 caracteres."
+            placeholder="Digite seu nome"
             value={usuario}
             onChange={(e) => setUsuario(e.target.value)}
             required
@@ -113,8 +148,9 @@ function CadastroForm() {
           />
 
           {erro && <p className="text-danger">{erro}</p>}
+          {sucesso && <p className="text-success">{sucesso}</p>}
 
-          <input type="submit" value="Cadastrar" className="btn btn-primary" />
+          <input type="submit" value={carregando ? 'Cadastrando...' : 'Cadastrar'} className="btn btn-primary" disabled={carregando} />
           <input type="reset" value="Limpar" className="btn btn-secondary" />
 
           <p>

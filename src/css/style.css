@@ -67,6 +67,43 @@ header {
   text-align: center;
   border: var(--borda);
   outline: var(--borda);
+  position: relative;
+  min-height: 78px;
+}
+
+.usuario-logado {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.usuario-dados {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.usuario-dados span {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding-top: 18px;
+  }
+
+  .usuario-logado {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-top: 10px;
+  }
 }
 
 /* ---------- Footer ---------- */
