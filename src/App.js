@@ -1,7 +1,7 @@
 
 // importando os css e os components
 import './App.css';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './css/style.css';
 import { useState } from 'react';
@@ -35,9 +35,12 @@ function App() {
     setUsuarioLogado(null);
   }
 
+  const tipoUsuario = usuarioLogado?.tipo || usuarioLogado?.tipoUsuario || usuarioLogado?.role;
+  const usuarioEhAdmin = String(tipoUsuario).toUpperCase() === 'ADMIN';
+
   return (
       <div className="app">
-      <Navbar />
+      <Navbar usuarioEhAdmin={usuarioEhAdmin} />
 
       <div className="conteudo">
         <Header usuario={usuarioLogado} onLogout={handleLogout} />
@@ -46,7 +49,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login onLogin={handleLogin} />} />
             <Route path="/cadastro" element={<Cadastro />} />
-            <Route path="/usuarios" element={<Usuarios />} />
+            <Route
+              path="/usuarios"
+              element={usuarioEhAdmin ? <Usuarios /> : <Navigate to="/" replace />}
+            />
           </Routes>
         </main>
         <Footer />

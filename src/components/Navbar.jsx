@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
-function Navbar() {
+function Navbar({ usuarioEhAdmin }) {
   const [aberto, setAberto] = useState(false);
   const fechar = () => setAberto(false);
 
@@ -24,7 +24,7 @@ function Navbar() {
           <li><NavLink to="/" onClick={fechar}>Home</NavLink></li>
           <li><NavLink to="/login" onClick={fechar}>Login</NavLink></li>
           <li><NavLink to="/cadastro" onClick={fechar}>Cadastro</NavLink></li>
-          <li><NavLink to="/usuarios" onClick={fechar}>Usuarios</NavLink></li>
+          {usuarioEhAdmin && <li><NavLink to="/usuarios" onClick={fechar}>Usuarios</NavLink></li>}
         </ul>
       </nav>
     </>
