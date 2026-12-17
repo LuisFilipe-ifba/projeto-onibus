@@ -4,6 +4,7 @@
   --turquesa: #0F766E;
   --turquesa-claro: #CCFBF1;
   --azul-escuro: #1E3A5F;
+  --azul: #2563EB;
   --fundo: #F8FAFC;
   --texto: #1F2937;
   --branco: #FFFFFF;
@@ -184,15 +185,15 @@ section {
 
 /* ---------- Botão confirmar (Home) ---------- */
 button#confirmar {
-  background-color: var(--turquesa-claro);
-  color: var(--texto);
+  background-color: var(--azul);
+  color: var(--branco);
   border: none;
   padding: 10px 20px;
   cursor: pointer;
 }
 
 /* ---------- Login ---------- */
-section#login {
+section.pagina-form {
   background-color: var(--azul-escuro);
   color: var(--branco);
   padding: 10px 20px;
@@ -201,7 +202,7 @@ section#login {
   outline: var(--borda);
 }
 
-div#formulario {
+div.formulario {
   background-color: var(--fundo);
   color: var(--texto);
   padding: 10px 20px;

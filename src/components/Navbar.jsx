@@ -23,6 +23,7 @@ function Navbar() {
         <ul>
           <li><NavLink to="/" onClick={fechar}>Home</NavLink></li>
           <li><NavLink to="/login" onClick={fechar}>Login</NavLink></li>
+          <li><NavLink to="/cadastro" onClick={fechar}>Cadastro</NavLink></li>
           <li><NavLink to="/usuarios" onClick={fechar}>Usuarios</NavLink></li>
         </ul>
       </nav>
