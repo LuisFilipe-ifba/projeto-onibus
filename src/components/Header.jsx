@@ -3,7 +3,7 @@
 function Header() {
   return (
     <header>
-      <h1>Onibus</h1>
+      <h1>UniBus</h1>
     </header>
   );
 }

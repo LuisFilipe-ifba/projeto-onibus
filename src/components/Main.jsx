@@ -6,7 +6,7 @@ function Main() {
         <p>Area Principal</p>
       </section>
       <section>
-        <p>Onibus disponiveis</p>
+        <p>UniBus disponíveis</p>
         <button id="confirmar" className="btn btn-primary">
           Confirmar presença
         </button>
